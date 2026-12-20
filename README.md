@@ -1,76 +1,109 @@
-# AI Desk Pet
+<p align="center">
+  <img src="docs/images/icon.png" width="128" alt="AI MuSuMe Desk Pet icon">
+</p>
 
-輕量原生 macOS 像素 AI 娘桌寵，支援 **Claude 娘 / GPT 娘 / Gemini 娘**，自動貼合你的 AI 視窗輸入框上緣並聯動三家 Coding Agent Hooks。
+<h1 align="center">AI MuSuMe Desk Pet</h1>
 
-## 支援的軟體與出場規則
+<p align="center">
+  Three tiny AI girls who sit on your chat box and keep you company while you vibe-code.
+</p>
 
-- **ChatGPT.app** (`com.openai.codex`) → GPT 娘
-- **Claude.app** (`com.anthropic.claudefordesktop`) → Claude 娘
-- **Gemini.app** (`com.google.GeminiMacOS`) → Gemini 娘
-- **Visual Studio Code.app** (`com.microsoft.VSCode`) → **Claude 娘 ｜ GPT 娘 ｜ Gemini 娘** 排排坐（對應右側欄分頁順序）
-- **Antigravity.app**（可選，菜單欄內開關） → Gemini 娘
+<p align="center">
+  <b>English</b> · <a href="README.zh-TW.md">繁體中文</a>
+</p>
 
-## 操作方式
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-13%2B-black?logo=apple" alt="macOS 13+">
+  <img src="https://img.shields.io/badge/Swift-native-orange?logo=swift&logoColor=white" alt="Native Swift">
+  <img src="https://img.shields.io/badge/license-MIT-8A6CF0" alt="MIT License">
+</p>
 
-- **調整座位**：按住 `Option (⌥)` 鍵約 0.2 秒，直接拖曳桌寵到輸入框最順眼的位置，鬆手即自動記住該軟體專屬座標。
-- **滑鼠穿透**：平常完全不擋點擊；滑鼠移到角色上方會自動淡出（可在菜單欄關閉）。
-- **多視窗同顯**：左右分屏或雙螢幕時各視窗同時顯示，若被其他視窗遮住會自動隱藏不穿幫；也可在菜單欄切換「僅前景視窗顯示」。開啟／儲存對話框等子視窗不會再多冒出一組 AI 娘。
-- **一鍵下班**：點右上角菜單欄 `✦` 圖示 →「Hide Pets (Pause)」或 `⌘⌥P`。
+<p align="center">
+  <img src="docs/images/hero.png" width="760" alt="Claude-chan, GPT-chan and Gemini-chan sitting on a chat input box">
+</p>
 
-## 追蹤輸入框（Follow Chat Input Box）
+## Meet the girls
 
-開啟後（預設開啟），AI 娘會坐在**真正的輸入框**上：側欄變寬變窄、輸入多行讓輸入框長高時都會跟著移動。
+| | | |
+|:---:|:---:|:---:|
+| <img src="Resources/sprites/claude_idle.png" height="150" alt="Claude-chan"> | <img src="Resources/sprites/gpt_idle.png" height="150" alt="GPT-chan"> | <img src="Resources/sprites/gemini_idle.png" height="150" alt="Gemini-chan"> |
+| **Claude-chan** | **GPT-chan** | **Gemini-chan** |
+| Hangs out on Claude and Claude Code | Hangs out on ChatGPT and Codex | Hangs out on Gemini and Antigravity |
 
-- 需要「輔助使用」權限：菜單欄 →「Grant Accessibility Access…」，在 系統設定 › 隱私權與安全性 › 輔助使用 中勾選 AI Desk Pet。未授權時會退回原本「貼視窗右下角」的定位。
-- 找到輸入框後，`Option` 拖曳調整的是「相對輸入框」的座位，與舊的視窗座位分開記憶。
-- `build.sh` 的簽名綁定 bundle ID（`com.bhgfpmk.ai-desk-pet`），授權一次後，重新編譯也會保留輔助使用權限。
-- VS Code / Claude 等 Electron 應用：新版 Electron 會自動提供輕量的無障礙資訊，沒有副作用。若遇到較舊版本，程式才會改用 `AXManualAccessibility` 開關，此時 VS Code 可能詢問「是否正在使用螢幕閱讀器」，回答 **No**（或設定 `"editor.accessibilitySupport": "off"`）即可維持原樣；關閉此功能或結束程式時會自動還原。
-- AI 娘以「屁股」對齊輸入框上緣（三人各自的座位高度已對齊，略微壓住邊框），腳自然垂在輸入框前面。Gemini 的坐姿圖比較矮，畫的時候放大 1.1 倍，讓三人看起來差不多高。
-- 切換分頁等導致輸入框暫時找不到時，AI 娘會在原地等最多 2.5 秒，找到新的輸入框後直接移過去。
-- 疑難排解：在出問題的畫面上點菜單「Save Input Box Diagnostics」，會在 `~/.ai-desk-pet/` 產生 `diagnostics-時間.txt`，記錄偵測到的所有輸入框與判斷理由。另可 `defaults write com.bhgfpmk.ai-desk-pet aiDeskPet.debug -bool true` 後重開，持續記錄到 `~/.ai-desk-pet/debug.log`。
+Open VS Code and all three show up together, lined up on your chat box.
 
-## 用量顯示（Usage）
+## What they do
 
-不需要 Quota 插件，也不用另外登入：直接讀各家官方工具本來就存在這台 Mac 上的資料。
+- 🪑 **They sit on your chat box.** Right on its top edge, legs dangling. Make the sidebar wider, type a few more lines, switch tabs, and they scoot along with it.
+- 💻 **They work when your agent works.** Claude Code, Codex or Antigravity starts on a task and out comes the laptop. When it finishes, she waves to let you know.
+- 🔋 **They get tired when your quota runs low.** Under 30% she starts to sweat, under 10% she's barely holding on, and at 0% she falls asleep until the limit resets.
+- 👀 **Right-click one to check your limits.** You'll see the 5-hour and weekly usage for all three providers at once.
+- 👻 **They never get in your way.** Clicks go straight through them, and they fade out when your mouse comes close.
 
-- **GPT · Codex**：讀 `~/.codex/sessions` 對話記錄裡的用量（5 小時、每週的已用 % 與重置時間）。只讀本機檔案，不連網。只有在這台電腦上用 Codex（CLI、VS Code 插件或 ChatGPT app 的 Codex 模式）時才會更新；過了重置時間會自動視為歸零。
-- **Claude**：讀 Claude Code 存在鑰匙圈裡的登入資訊（「Claude Code-credentials」），每 3 分鐘查一次 Claude 的用量（5 小時、每週）。只讀，不會更新或另存 token；token 過期時等 Claude Code 自己更新。讀取是透過 macOS 內建的 `security` 工具（Claude Code 自己也是用它存取這個項目），所以通常不會跳出鑰匙圈的詢問視窗。
-- **Gemini · Antigravity**：每 6 分鐘執行一次 Antigravity 的官方指令 `agy usage --json`（`~/.gemini/bin/agy`），取「Gemini Models」那一組的 5 小時與每週額度。Gemini app 本身沒有可讀的用量資料。
-- 選單裡的「Refresh Usage」會立刻重新讀取三家。讀不到時，選單會寫出原因。
+<p align="center">
+  <img src="docs/images/moods.png" width="760" alt="Every mood: chilling, working, done, low, almost out, out">
+</p>
 
-AI 娘會依剩餘額度（5 小時與每週取較少的那個）改變樣子。閒著的時候換成專屬的圖（`<角色>_low.png`、`<角色>_critical.png`、`<角色>_depleted.png`，由 Gemini 繪製）；工作中或剛完成時維持原本的圖，改在頭旁疊上小圖示：
+<p align="center">
+  <img src="docs/images/usage-menu.png" width="400" alt="Usage for Claude, GPT and Gemini">
+</p>
 
-| 剩餘 | 樣子 |
-| --- | --- |
-| 30% 以下 | 冒汗滴、黃色電池 |
-| 10% 以下 | 紅色電池、托腮，呼吸變慢 |
-| 用完 | 閉眼打瞌睡冒「Zzz」，頭上顯示多久後重置 |
+## Where they show up
 
-- **右鍵點 AI 娘的上半身**：跳出三家的用量。垂在輸入框裡的腳不攔截點擊，左鍵一律穿透。右鍵攔截需要輔助使用權限（與追蹤輸入框共用）。
-- **右上角選單**：最上面同樣列出三家的用量。
-- 選單中的「Show Usage on Pets」可以關掉 AI 娘身上的提示；「Test Animations」裡可以預覽三種樣子。
-- 選單中的「Pets」可以分別開關三位 AI 娘。關掉的那位不會出現（VS Code 裡的那排會自動變短），也不會再讀取她那家的用量，例如沒用 Claude Code 的人關掉 Claude 娘，程式就完全不會碰 Claude Code 的登入資訊。
+| App | Who's there |
+|---|---|
+| Claude | Claude-chan |
+| ChatGPT | GPT-chan |
+| Gemini | Gemini-chan |
+| VS Code | All three, side by side |
+| Antigravity (turn on in the menu) | Gemini-chan |
 
-## 需求
+Got more than one window or screen? Each window gets its own girls, and they hide when another window covers them.
 
-- macOS 13 以上
-- Xcode 或 Xcode Command Line Tools（`xcode-select --install`），用來執行 `swiftc` 編譯
+## Getting started
 
-## 編譯與啟動
+You'll need macOS 13 or later and Xcode (or just the Command Line Tools: `xcode-select --install`).
 
 ```bash
+git clone https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet.git
+cd AI-MuSuMe-Desk-Pet
 ./build.sh
 open "build/AI Desk Pet.app"
 ```
 
-想長期使用的話，把 `build/AI Desk Pet.app` 複製到 `/Applications` 再開啟，並在菜單中勾選「Launch at Login」。
+A **✦** appears in your menu bar. Then:
 
-## 安裝 / 移除三家 Hooks
+1. **Let them find your chat box:** ✦ → **Grant Accessibility Access…**, then switch on *AI Desk Pet* under System Settings › Privacy & Security › Accessibility. Without it, they sit in the window's bottom-right corner instead.
+2. **Let them know when your agent is busy (optional):**
+   ```bash
+   python3 hooks/install_hooks.py               # Claude Code, Codex and Antigravity
+   python3 hooks/install_hooks.py --uninstall   # take them out again
+   ```
+   Your existing settings are backed up before anything changes.
+3. **Keep them around:** copy `build/AI Desk Pet.app` to `/Applications` and tick **Launch at Login** in the ✦ menu.
 
-```bash
-# 安裝到 Claude Code、Codex、Antigravity
-python3 hooks/install_hooks.py
+## Tips
 
-# 如需完整移除
-python3 hooks/install_hooks.py --uninstall
-```
+- **Move them:** hold <kbd>⌥ Option</kbd> and drag. Each app remembers its own spot (in VS Code, so does each chat extension).
+- **Pick your girls:** ✦ → **Pets** turns each one on or off. Not using Gemini? Switch her off and she stops checking Gemini usage too.
+- **Send them home for a bit:** ✦ → **Hide Pets (Pause)**, or <kbd>⌘</kbd><kbd>⌥</kbd><kbd>P</kbd>.
+- **Also in the ✦ menu:** pet size, show them only on the active window, turn off the fade-on-hover or the tired looks, and preview every mood under **Test Animations**.
+
+## Where the usage comes from
+
+No extra accounts or logins. The girls reuse what your AI tools already have on your Mac:
+
+- **Claude:** asks Anthropic for your usage with your Claude Code login. The login is only read, never changed. (Claude Code has to be signed in on this Mac.)
+- **GPT:** the session logs Codex writes, so it updates whenever you use Codex on this Mac.
+- **Gemini:** Antigravity's own `agy` command line tool.
+
+## Something off?
+
+- **VS Code asks if you're using a screen reader?** Just answer *No*.
+- **Something else?** Leave the problem on screen and choose ✦ → **Save Input Box Diagnostics**. That saves a report in `~/.ai-desk-pet/`, which you can attach to an issue.
+
+## License
+
+[MIT](LICENSE). Have fun with it.
+
+This is an unofficial fan project, not affiliated with or endorsed by Anthropic, OpenAI or Google. Claude, ChatGPT, Codex, Gemini and Antigravity are trademarks of their respective owners.

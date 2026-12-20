@@ -10,13 +10,16 @@ All edits create a timestamped backup first and preserve existing user settings/
 
 import json
 import os
+import re
+import shlex
 import shutil
 import sys
 import time
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-UPDATER = os.path.join(SCRIPT_DIR, "update_state.py")
-MARKER = "ai-desk-pet/hooks/update_state.py"
+UPDATER = shlex.quote(os.path.join(SCRIPT_DIR, "update_state.py"))
+# Recognizes our hook commands wherever the project was cloned (the folder name varies)
+PET_COMMAND = re.compile(r"hooks/update_state\.py'? (claude|gpt|gemini) (working|done)\b")
 
 
 def backup_file(path: str) -> None:
@@ -43,7 +46,7 @@ def is_pet_hook_entry(entry: dict) -> bool:
     hooks = entry.get("hooks") if isinstance(entry, dict) else None
     if not isinstance(hooks, list):
         return False
-    return any(isinstance(h, dict) and MARKER in str(h.get("command", "")) for h in hooks)
+    return any(isinstance(h, dict) and PET_COMMAND.search(str(h.get("command", ""))) for h in hooks)
 
 
 def configure_claude(uninstall: bool) -> None:
