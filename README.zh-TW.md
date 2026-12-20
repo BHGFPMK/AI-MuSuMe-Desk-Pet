@@ -62,7 +62,13 @@
 
 ## 開始使用
 
-需要 macOS 13 以上，以及 Xcode（或只裝 Command Line Tools：`xcode-select --install`）。
+需要 macOS 13 以上（Apple 晶片和 Intel 都可以）。
+
+**最簡單的方式：** 到 [最新版 Release](https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet/releases/latest) 下載 zip，解壓縮後把 **AI Desk Pet** 拖進「應用程式」。解壓出來的資料夾也請留著，第 2 步會用到裡面的 `hooks`。
+
+因為沒有用付費的 Apple 開發者帳號簽名，第一次打開時 macOS 會擋下來。到「系統設定 › 隱私權與安全性」往下捲，按 **強制打開** 就好，只需要做一次。
+
+**或是自己編譯**（需要 Xcode，或只裝 Command Line Tools：`xcode-select --install`）：
 
 ```bash
 git clone https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet.git
@@ -79,8 +85,8 @@ open "build/AI Desk Pet.app"
    python3 hooks/install_hooks.py               # Claude Code、Codex、Antigravity
    python3 hooks/install_hooks.py --uninstall   # 想移除時
    ```
-   改動前會先備份你原本的設定。
-3. **讓她們一直在：** 把 `build/AI Desk Pet.app` 複製到「應用程式」資料夾，再到 ✦ 選單勾選「Launch at Login」。
+   在解壓出來的資料夾（或 clone 下來的 repo）裡執行，之後這個資料夾就不要再搬走了。改動前會先備份你原本的設定。
+3. **讓她們一直在：** 在 ✦ 選單勾選「Launch at Login」。（自己編譯的話，先把 `build/AI Desk Pet.app` 複製到「應用程式」資料夾。）
 
 ## 小技巧
 

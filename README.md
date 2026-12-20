@@ -62,7 +62,13 @@ Got more than one window or screen? Each window gets its own girls, and they hid
 
 ## Getting started
 
-You'll need macOS 13 or later and Xcode (or just the Command Line Tools: `xcode-select --install`).
+You'll need macOS 13 or later (Apple silicon or Intel).
+
+**The easy way:** grab the zip from the [latest release](https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet/releases/latest), unzip it, and drag **AI Desk Pet** into Applications. Keep the unzipped folder somewhere too: the `hooks` inside it are used in step 2.
+
+The app isn't signed with a paid Apple developer account, so the first time you open it macOS will refuse. Go to System Settings › Privacy & Security, scroll down, and click **Open Anyway**. You only have to do this once.
+
+**Or build it yourself** (needs Xcode, or just the Command Line Tools: `xcode-select --install`):
 
 ```bash
 git clone https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet.git
@@ -79,8 +85,8 @@ A **✦** appears in your menu bar. Then:
    python3 hooks/install_hooks.py               # Claude Code, Codex and Antigravity
    python3 hooks/install_hooks.py --uninstall   # take them out again
    ```
-   Your existing settings are backed up before anything changes.
-3. **Keep them around:** copy `build/AI Desk Pet.app` to `/Applications` and tick **Launch at Login** in the ✦ menu.
+   Run it from the unzipped folder (or the cloned repo) and leave that folder where it is afterwards. Your existing settings are backed up before anything changes.
+3. **Keep them around:** tick **Launch at Login** in the ✦ menu. (Built it yourself? Copy `build/AI Desk Pet.app` to `/Applications` first.)
 
 ## Tips
 
