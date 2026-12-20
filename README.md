@@ -22,7 +22,7 @@
   <img src="docs/images/hero.png" width="760" alt="Claude-chan, GPT-chan and Gemini-chan sitting on a chat input box">
 </p>
 
-## Meet the girls
+## AI MuSuMe
 
 | | | |
 |:---:|:---:|:---:|
