@@ -1,0 +1,23 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build for Apple silicon and Intel
+        run: ./build.sh --universal
+
+      - name: Check the app
+        run: |
+          lipo -info "build/AI Desk Pet.app/Contents/MacOS/AIDeskPet"
+          codesign --verify --deep --strict "build/AI Desk Pet.app"
+
+      - name: Check the hook scripts
+        run: python3 -m py_compile hooks/install_hooks.py hooks/update_state.py

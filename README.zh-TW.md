@@ -14,6 +14,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/macOS-13%2B-black?logo=apple" alt="macOS 13+">
+  <a href="https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet/actions/workflows/build.yml"><img src="https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet/actions/workflows/build.yml/badge.svg" alt="Build"></a>
   <img src="https://img.shields.io/badge/Swift-native-orange?logo=swift&logoColor=white" alt="原生 Swift">
   <img src="https://img.shields.io/badge/license-MIT-8A6CF0" alt="MIT 授權">
   <a href="https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet/releases/latest"><img src="https://img.shields.io/github/v/release/BHGFPMK/AI-MuSuMe-Desk-Pet?label=下載&color=2ea44f" alt="下載"></a>
