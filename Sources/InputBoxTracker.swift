@@ -76,6 +76,10 @@ final class InputBoxTracker {
         /// Text and window frames last confirmed not to be in a hidden VS Code tab. Hiding a tab moves its webview,
         /// so while both frames stay put the check needn't be repeated.
         var confirmedShown: (text: CGRect, window: CGRect)?
+        /// When the window left the screen (another Space, minimised, behind a full-screen app).
+        var missingSince: TimeInterval?
+        /// Right after the window comes back, the old box gets a moment to answer before the tree is walked again.
+        var returnGraceUntil: TimeInterval = 0
     }
 
     private struct ElectronState {
@@ -115,6 +119,9 @@ final class InputBoxTracker {
     private static let fastHold: TimeInterval = 1.5
     private static let idleInterval: TimeInterval = 0.5
     private static let holdDuration: TimeInterval = 2.5
+    /// How long the box of a window that left the screen is remembered.
+    private static let offscreenMemory: TimeInterval = 600
+    private static let returnGrace: TimeInterval = 0.6
     /// Why the last measurement failed, for the log.
     private var lastMeasureNote = ""
     private static let holdRetryInterval: TimeInterval = 0.25
@@ -258,8 +265,20 @@ final class InputBoxTracker {
             return
         }
 
+        // Windows that left the screen keep their box for a while: when they come back the old box is checked
+        // first instead of walking the whole tree again, and the pets return straight to it instead of waiting
+        // in the window corner until the box is found.
         let live = Set(targets.map { $0.windowNumber })
-        slots = slots.filter { live.contains($0.key) }
+        for (number, var slot) in slots where !live.contains(number) {
+            if let since = slot.missingSince {
+                if now - since > Self.offscreenMemory {
+                    slots.removeValue(forKey: number)
+                }
+            } else {
+                slot.missingSince = now
+                slots[number] = slot
+            }
+        }
         guard !targets.isEmpty else {
             publish([:])
             schedule(after: Self.idleInterval)
@@ -281,6 +300,10 @@ final class InputBoxTracker {
 
         for target in targets {
             var slot = slots[target.windowNumber] ?? Slot()
+            if slot.missingSince != nil {
+                slot.missingSince = nil
+                slot.returnGraceUntil = now + Self.returnGrace
+            }
 
             if slot.element != nil {
                 switch measure(&slot, target, now: now) {
@@ -307,7 +330,8 @@ final class InputBoxTracker {
             let needsDiscovery = slot.element == nil || slot.lostAt != nil
             let electronReady = !target.usesChromium || now >= (electron[target.pid]?.readyAt ?? 0)
             // At most one (potentially slow) tree walk per tick so other windows keep updating.
-            if needsDiscovery, electronReady, now >= slot.nextDiscovery, !discoveredThisTick {
+            let inGrace = slot.element != nil && now < slot.returnGraceUntil
+            if needsDiscovery, electronReady, !inGrace, now >= slot.nextDiscovery, !discoveredThisTick {
                 discoveredThisTick = true
                 if let found = discover(target, &slot) {
                     adopt(found, into: &slot, target: target, now: now)
