@@ -16,13 +16,14 @@
   <img src="https://img.shields.io/badge/macOS-13%2B-black?logo=apple" alt="macOS 13+">
   <img src="https://img.shields.io/badge/Swift-native-orange?logo=swift&logoColor=white" alt="原生 Swift">
   <img src="https://img.shields.io/badge/license-MIT-8A6CF0" alt="MIT 授權">
+  <a href="https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet/releases/latest"><img src="https://img.shields.io/github/v/release/BHGFPMK/AI-MuSuMe-Desk-Pet?label=下載&color=2ea44f" alt="下載"></a>
 </p>
 
 <p align="center">
   <img src="docs/images/hero.png" width="760" alt="Claude 娘、GPT 娘、Gemini 娘坐在對話框上">
 </p>
 
-## 認識一下她們
+## AI MuSuMe
 
 | | | |
 |:---:|:---:|:---:|
@@ -79,7 +80,7 @@ open "build/AI Desk Pet.app"
 
 選單列會出現一個 **✦**，接著：
 
-1. **讓她們找到對話框：** ✦ →「Grant Accessibility Access…」，然後在「系統設定 › 隱私權與安全性 › 輔助使用」打開 *AI Desk Pet*。沒開的話，她們會改坐在視窗右下角。
+1. **讓她們找到對話框：** ✦ →「Grant Accessibility Access…」，然後在「系統設定 › 隱私權與安全性 › 輔助使用」打開 *AI Desk Pet*。右鍵看用量也需要這個權限。沒開的話，她們會改坐在視窗右下角。
 2. **讓她們知道 AI 正在忙（可選）：**
    ```bash
    python3 hooks/install_hooks.py               # Claude Code、Codex、Antigravity
@@ -106,7 +107,7 @@ open "build/AI Desk Pet.app"
 ## 好像怪怪的？
 
 - **VS Code 問你是不是在用螢幕閱讀器？** 回答 *No* 就好。
-- **其他問題？** 讓出問題的畫面留在螢幕上，點 ✦ →「Save Input Box Diagnostics」，會在 `~/.ai-desk-pet/` 存一份報告，開 issue 時附上就好。
+- **其他問題？** 讓出問題的畫面留在螢幕上，點 ✦ →「Save Input Box Diagnostics」，會在 `~/.ai-desk-pet/` 存一份報告，開 [issue](https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet/issues) 時附上就好。
 
 ## 授權
 

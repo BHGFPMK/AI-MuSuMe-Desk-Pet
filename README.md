@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/macOS-13%2B-black?logo=apple" alt="macOS 13+">
   <img src="https://img.shields.io/badge/Swift-native-orange?logo=swift&logoColor=white" alt="Native Swift">
   <img src="https://img.shields.io/badge/license-MIT-8A6CF0" alt="MIT License">
+  <a href="https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet/releases/latest"><img src="https://img.shields.io/github/v/release/BHGFPMK/AI-MuSuMe-Desk-Pet?label=download&color=2ea44f" alt="download"></a>
 </p>
 
 <p align="center">
@@ -79,7 +80,7 @@ open "build/AI Desk Pet.app"
 
 A **✦** appears in your menu bar. Then:
 
-1. **Let them find your chat box:** ✦ → **Grant Accessibility Access…**, then switch on *AI Desk Pet* under System Settings › Privacy & Security › Accessibility. Without it, they sit in the window's bottom-right corner instead.
+1. **Let them find your chat box:** ✦ → **Grant Accessibility Access…**, then switch on *AI Desk Pet* under System Settings › Privacy & Security › Accessibility. This also lets you right-click them. Without it, they sit in the window's bottom-right corner instead.
 2. **Let them know when your agent is busy (optional):**
    ```bash
    python3 hooks/install_hooks.py               # Claude Code, Codex and Antigravity
@@ -106,7 +107,7 @@ No extra accounts or logins. The girls reuse what your AI tools already have on 
 ## Something off?
 
 - **VS Code asks if you're using a screen reader?** Just answer *No*.
-- **Something else?** Leave the problem on screen and choose ✦ → **Save Input Box Diagnostics**. That saves a report in `~/.ai-desk-pet/`, which you can attach to an issue.
+- **Something else?** Leave the problem on screen and choose ✦ → **Save Input Box Diagnostics**. That saves a report in `~/.ai-desk-pet/`, which you can attach to an [issue](https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet/issues).
 
 ## License
 
