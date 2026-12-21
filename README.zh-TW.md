@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/macOS-13%2B-black?logo=apple" alt="macOS 13+">
   <a href="https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet/actions/workflows/build.yml"><img src="https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet/actions/workflows/build.yml/badge.svg" alt="Build"></a>
   <img src="https://img.shields.io/badge/Swift-native-orange?logo=swift&logoColor=white" alt="原生 Swift">
-  <img src="https://img.shields.io/badge/license-MIT-8A6CF0" alt="MIT 授權">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MITNC--1.0-8A6CF0" alt="MITNC-1.0 授權"></a>
   <a href="https://github.com/BHGFPMK/AI-MuSuMe-Desk-Pet/releases/latest"><img src="https://img.shields.io/github/v/release/BHGFPMK/AI-MuSuMe-Desk-Pet?label=下載&color=2ea44f" alt="下載"></a>
 </p>
 
@@ -114,6 +114,6 @@ open "build/AI Desk Pet.app"
 
 ## 授權
 
-[MIT](LICENSE)，歡迎拿去玩。
+[MITNC-1.0](LICENSE)（MIT + No Claude）：除了 Anthropic 以外，所有人都享有一般 MIT 的自由。歡迎拿去玩。
 
 這是非官方的同人專案，與 Anthropic、OpenAI、Google 沒有任何關係，也未獲其認可。Claude、ChatGPT、Codex、Gemini、Antigravity 為各自所有者的商標。
