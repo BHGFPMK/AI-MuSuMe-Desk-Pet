@@ -88,6 +88,8 @@ A **✦** appears in your menu bar. Then:
    python3 hooks/install_hooks.py --uninstall   # take them out again
    ```
    Run it from the unzipped folder (or the cloned repo) and leave that folder where it is afterwards. Your existing settings are backed up before anything changes.
+
+   **Codex asks once:** new hooks stay off until you trust them. In Codex, click **Review hooks** next to the chat box (or open Settings › Hooks) and choose **Trust all**. Codex asks again whenever the hooks change, for example if you move the folder and install them again.
 3. **Keep them around:** tick **Launch at Login** in the ✦ menu. (Built it yourself? Copy `build/AI Desk Pet.app` to `/Applications` first.)
 
 ## Tips

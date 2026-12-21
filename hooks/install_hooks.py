@@ -184,6 +184,9 @@ def configure_codex(uninstall: bool) -> None:
 
     save_json(path, data)
     print(f"[Codex]       {'Removed' if uninstall else 'Installed'} hooks in {path}")
+    if not uninstall:
+        print("              Codex runs new hooks only after you trust them: in Codex, click\n"
+              "              'Review hooks' (or Settings > Hooks) and choose 'Trust all'.")
 
 
 def configure_antigravity(uninstall: bool) -> None:

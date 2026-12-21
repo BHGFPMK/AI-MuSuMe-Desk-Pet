@@ -88,6 +88,8 @@ open "build/AI Desk Pet.app"
    python3 hooks/install_hooks.py --uninstall   # 想移除時
    ```
    在解壓出來的資料夾（或 clone 下來的 repo）裡執行，之後這個資料夾就不要再搬走了。改動前會先備份你原本的設定。
+
+   **Codex 要先點一次信任：** 新加的 hook 在你信任之前不會執行。在 Codex 裡點對話框旁的「Review hooks」（或到設定 › Hooks），選「Trust all」。之後 hook 有變動（例如搬了資料夾再重裝）會再問一次。
 3. **讓她們一直在：** 在 ✦ 選單勾選「Launch at Login」。（自己編譯的話，先把 `build/AI Desk Pet.app` 複製到「應用程式」資料夾。）
 
 ## 小技巧
