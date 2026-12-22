@@ -130,6 +130,8 @@ final class InputBoxTracker {
     /// Gap between the top of the text line and the box border, when the box itself isn't exposed.
     private static let estimatedTopPadding: CGFloat = 10
 
+    /// Class of the bordered input box in Codex; the rest of the name is a build hash.
+    private static let borderedBoxClassPrefix = "ComposerLayoutBody"
     private static let textRoles: Set<String> = [kAXTextAreaRole, kAXTextFieldRole]
     private static let rejectedSubroles: Set<String> = [kAXSearchFieldSubrole, kAXSecureTextFieldSubrole]
     /// Monaco's hidden textarea and xterm's helper textarea are editor/terminal plumbing, never chat boxes.
@@ -454,8 +456,28 @@ final class InputBoxTracker {
             }
         }
 
-        if let reason = Self.lookRejection(text, in: windowFrame, maxHeightRatio: 0.75) {
-            lastMeasureNote = "\(reason): text \(fmt(text)) window \(fmt(windowFrame))"
+        // `shown` is the part of the text inside the box: a long draft scrolls, and its frame covers all of it.
+        var shown = text
+        var boxRect = Self.estimatedBox(around: text)
+        if let box = slot.box {
+            switch AXQuery.attributes(box, Self.frameAttributes) {
+            case .ok(let attrs):
+                if let rect = AXQuery.rect(attrs) {
+                    let clipped = Self.clip(text, to: rect)
+                    if Self.isPlausibleBox(rect, around: clipped) {
+                        shown = clipped
+                        boxRect = rect
+                    }
+                }
+            case .invalid:
+                slot.box = nil
+            case .failed:
+                break
+            }
+        }
+
+        if let reason = Self.lookRejection(shown, in: windowFrame, maxHeightRatio: 0.75) {
+            lastMeasureNote = "\(reason): text \(fmt(shown)) window \(fmt(windowFrame))"
             return .hidden
         }
         if let confirmed = slot.confirmedShown, confirmed.text == text, confirmed.window == windowFrame {
@@ -466,20 +488,6 @@ final class InputBoxTracker {
             return .hidden
         } else {
             slot.confirmedShown = (text, windowFrame)
-        }
-
-        var boxRect = Self.estimatedBox(around: text)
-        if let box = slot.box {
-            switch AXQuery.attributes(box, Self.frameAttributes) {
-            case .ok(let attrs):
-                if let rect = AXQuery.rect(attrs), Self.isPlausibleBox(rect, around: text) {
-                    boxRect = rect
-                }
-            case .invalid:
-                slot.box = nil
-            case .failed:
-                break
-            }
         }
 
         return .ok(InputBoxGeometry(
@@ -511,6 +519,31 @@ final class InputBoxTracker {
     /// Without an exposed container, assume the border sits a little above the text line.
     private static func estimatedBox(around text: CGRect) -> CGRect {
         CGRect(x: text.minX, y: text.minY - estimatedTopPadding, width: text.width, height: text.height + estimatedTopPadding)
+    }
+
+    /// The part of a long draft that shows inside `container`. Codex reports the full height of a scrolled draft,
+    /// so its frame can stick out far above or below the visible box.
+    private static func clip(_ text: CGRect, to container: CGRect) -> CGRect {
+        guard text.height > 100,
+              container.minX <= text.minX + 2, container.maxX >= text.maxX - 2 else { return text }
+        let top = max(text.minY, container.minY)
+        let bottom = min(text.maxY, container.maxY)
+        guard bottom - top >= 40 else { return text }
+        return CGRect(x: text.minX, y: top, width: text.width, height: bottom - top)
+    }
+
+    /// `text` clipped by the containers around it. Costs nothing for short drafts, which can't be scrolled.
+    private func shownPart(of element: AXUIElement, text: CGRect) -> CGRect {
+        guard text.height > 100 else { return text }
+        var shown = text
+        for node in ancestors(of: element, levels: 8) {
+            guard case .ok(let attrs) = AXQuery.attributes(node, [kAXRoleAttribute, kAXPositionAttribute, kAXSizeAttribute]),
+                  (attrs[kAXRoleAttribute] as? String) != "AXWebArea" else { break }
+            if let rect = AXQuery.rect(attrs) {
+                shown = Self.clip(shown, to: rect)
+            }
+        }
+        return shown
     }
 
     /// A container hugging the text area closely enough to be the visible input box (text + header/toolbar rows).
@@ -560,7 +593,8 @@ final class InputBoxTracker {
               let rect = AXQuery.rect(attrs) else {
             return
         }
-        let center = CGPoint(x: rect.midX, y: rect.midY)
+        let shown = shownPart(of: focused, text: rect)
+        let center = CGPoint(x: shown.midX, y: shown.midY)
         guard let target = candidates.first(where: { $0.cgFrame.contains(center) }) else { return }
 
         var slot = slots[target.windowNumber] ?? Slot()
@@ -714,7 +748,7 @@ final class InputBoxTracker {
         if let subrole, Self.rejectedSubroles.contains(subrole) {
             return "subrole \(subrole)"
         }
-        if let reason = Self.lookRejection(rect, in: window) {
+        if let reason = Self.lookRejection(shownPart(of: element, text: rect), in: window) {
             return reason
         }
         if let classes = AXQuery.value(element, "AXDOMClassList") as? [String],
@@ -825,14 +859,18 @@ final class InputBoxTracker {
     }
 
     /// The outermost ancestor that still hugs the text area: the visible bordered box with its header/toolbar.
+    /// Codex names its bordered box, and the containers around that one also hold the "Work locally" row above it.
     private func boxContainer(of element: AXUIElement, text: CGRect) -> AXUIElement? {
         var best: AXUIElement?
+        var shown = text
         var current = AXQuery.element(AXQuery.value(element, kAXParentAttribute))
         var hops = 0
         while let node = current, hops < 8 {
             hops += 1
             guard case .ok(let attrs) = AXQuery.attributes(
-                node, [kAXRoleAttribute, kAXPositionAttribute, kAXSizeAttribute, kAXParentAttribute]) else {
+                node,
+                [kAXRoleAttribute, kAXPositionAttribute, kAXSizeAttribute, kAXParentAttribute, "AXDOMClassList"]
+            ) else {
                 break
             }
             let role = attrs[kAXRoleAttribute] as? String ?? ""
@@ -840,8 +878,14 @@ final class InputBoxTracker {
                 break
             }
             if let rect = AXQuery.rect(attrs) {
-                guard Self.isPlausibleBox(rect, around: text) else { break }
-                if rect.minY < text.minY - 3 || rect.maxY > text.maxY + 3 {
+                let clipped = Self.clip(shown, to: rect)
+                guard Self.isPlausibleBox(rect, around: clipped) else { break }
+                shown = clipped
+                if let classes = attrs["AXDOMClassList"] as? [String],
+                   classes.contains(where: { $0.hasPrefix(Self.borderedBoxClassPrefix) }) {
+                    return node
+                }
+                if rect.minY < shown.minY - 3 || rect.maxY > shown.maxY + 3 || shown != text {
                     best = node
                 }
             }
