@@ -16,6 +16,10 @@ struct QuotaWindow: Equatable {
         }
         return max(0, min(100, 100 - usedPercent))
     }
+
+    func isUsedUp(now: Date) -> Bool {
+        QuotaLevel(remainingPercent: remainingPercent(now: now)) == .exhausted
+    }
 }
 
 /// Usage of one provider, as last reported by its own tools.
@@ -26,13 +30,22 @@ struct ProviderQuota: Equatable {
     let reportedAt: Date
     let plan: String?
 
-    /// Only the 5-hour window decides how the pet looks; the weekly one is shown in the usage menu.
-    var moodWindow: QuotaWindow? {
-        windows.first { $0.label == "5h" }
+    /// The 5-hour window decides how the pet looks. The weekly one only counts once it is used up, because nothing
+    /// works until it resets; when both are used up, the later reset is the one to wait for.
+    func moodWindow(now: Date) -> QuotaWindow? {
+        let fiveHour = windows.first { $0.label == "5h" }
+        guard let week = windows.first(where: { $0.label == "Week" }), week.isUsedUp(now: now) else {
+            return fiveHour
+        }
+        if let fiveHour, fiveHour.isUsedUp(now: now),
+           let fiveHourReset = fiveHour.resetsAt, let weekReset = week.resetsAt, fiveHourReset > weekReset {
+            return fiveHour
+        }
+        return week
     }
 
     func level(now: Date) -> QuotaLevel {
-        guard let window = moodWindow else { return .normal }
+        guard let window = moodWindow(now: now) else { return .normal }
         return QuotaLevel(remainingPercent: window.remainingPercent(now: now))
     }
 }
@@ -212,7 +225,7 @@ final class QuotaStore {
         if let preview = previewLevels[agent] {
             return QuotaIndicator(level: preview, resetText: preview == .exhausted ? "1h 20m" : nil)
         }
-        guard let quota = quotas[agent], let window = quota.moodWindow else {
+        guard let quota = quotas[agent], let window = quota.moodWindow(now: now) else {
             return .none
         }
         let level = QuotaLevel(remainingPercent: window.remainingPercent(now: now))
