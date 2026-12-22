@@ -26,13 +26,13 @@ struct ProviderQuota: Equatable {
     let reportedAt: Date
     let plan: String?
 
-    /// The window with the least left decides how the pet looks.
-    func tightestWindow(now: Date) -> QuotaWindow? {
-        windows.min { $0.remainingPercent(now: now) < $1.remainingPercent(now: now) }
+    /// Only the 5-hour window decides how the pet looks; the weekly one is shown in the usage menu.
+    var moodWindow: QuotaWindow? {
+        windows.first { $0.label == "5h" }
     }
 
     func level(now: Date) -> QuotaLevel {
-        guard let window = tightestWindow(now: now) else { return .normal }
+        guard let window = moodWindow else { return .normal }
         return QuotaLevel(remainingPercent: window.remainingPercent(now: now))
     }
 }
@@ -212,7 +212,7 @@ final class QuotaStore {
         if let preview = previewLevels[agent] {
             return QuotaIndicator(level: preview, resetText: preview == .exhausted ? "1h 20m" : nil)
         }
-        guard let quota = quotas[agent], let window = quota.tightestWindow(now: now) else {
+        guard let quota = quotas[agent], let window = quota.moodWindow else {
             return .none
         }
         let level = QuotaLevel(remainingPercent: window.remainingPercent(now: now))

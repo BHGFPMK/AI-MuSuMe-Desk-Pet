@@ -38,7 +38,7 @@ Open VS Code and all three show up together, lined up on your chat box.
 
 - 🪑 **They sit on your chat box.** Right on its top edge, legs dangling. Make the sidebar wider, type a few more lines, switch tabs, and they scoot along with it.
 - 💻 **They work when your agent works.** Claude Code, Codex or Antigravity starts on a task and out comes the laptop. When it finishes, she waves to let you know.
-- 🔋 **They get tired when your quota runs low.** Under 30% she starts to sweat, under 10% she's barely holding on, and at 0% she falls asleep until the limit resets.
+- 🔋 **They get tired when your 5-hour quota runs low.** Under 30% she starts to sweat, under 10% she's barely holding on, and at 0% she falls asleep until the limit resets.
 - 👀 **Right-click one to check your limits.** You'll see the 5-hour and weekly usage for all three providers at once.
 - 👻 **They never get in your way.** Clicks go straight through them, and they fade out when your mouse comes close.
 
