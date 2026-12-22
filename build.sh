@@ -16,6 +16,7 @@ if [[ "${1:-}" == "--universal" ]]; then
 fi
 
 SOURCES=(
+  "$ROOT_DIR/Sources/Migration.swift"
   "$ROOT_DIR/Sources/Models.swift"
   "$ROOT_DIR/Sources/WindowTracker.swift"
   "$ROOT_DIR/Sources/InputBoxTracker.swift"

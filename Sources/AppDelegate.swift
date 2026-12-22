@@ -899,7 +899,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         FileManager.default.fileExists(atPath: launchAgentURL.path)
     }
 
-    private func installLaunchAgent() {
+    func installLaunchAgent() {
         guard let exePath = Bundle.main.executablePath else { return }
         let dir = launchAgentURL.deletingLastPathComponent()
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
